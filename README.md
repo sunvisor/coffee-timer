@@ -150,8 +150,8 @@ External images and links in Markdown require a network connection.
 - iPhone / iPad: use Safari's share menu and **Add to Home Screen**.
 
 The app checks for updates on startup, foreground resume, reconnection, and every minute while visible.
-When an update is ready, an **Update** button appears on the home screen. Updates require confirmation;
-the app does not reload while you are brewing or editing, even when another tab activates an update.
+When an update is ready, a modal on the home screen requires **Update** before continuing.
+The app does not reload while you are brewing or editing, even when another tab activates an update.
 
 ## Cloudflare deployment
 

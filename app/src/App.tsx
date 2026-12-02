@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { AppUpdateDialog } from './AppUpdateDialog'
 import { useI18n } from './useI18n'
 import { translate } from './i18n'
 import { version } from '../package.json'
@@ -108,8 +110,9 @@ function App() {
       ?.setAttribute('content', translate('app.description', {}, language))
   }, [language])
   const { recipes, error, save } = useRecipes()
-  const { screen, setScreen: navigateScreen } = useScreen(recipes)
-  const appUpdate = usePwaUpdate(screen.type === 'home')
+  const location = useLocation()
+  const appUpdate = usePwaUpdate(location.pathname === '/')
+  const { screen, setScreen: navigateScreen } = useScreen(recipes, appUpdate.ready)
   const [audioError, setAudioError] = useState(false)
   const { start, cancel } = useBrewStart((recipe, audio, error) => {
     setAudioError(error)
@@ -181,17 +184,11 @@ function App() {
       )}
       <main>
         {screen.type === 'home' && appUpdate.ready && (
-          <div className="update-notice">
-            <p role="status">{t('update.available')}</p>
-            <button disabled={appUpdate.applying} onClick={() => void appUpdate.apply()}>
-              {t(appUpdate.applying ? 'update.applying' : 'update.apply')}
-            </button>
-            {appUpdate.error && (
-              <p role="alert" className="error">
-                {appUpdate.error}
-              </p>
-            )}
-          </div>
+          <AppUpdateDialog
+            applying={appUpdate.applying}
+            error={appUpdate.error}
+            onUpdate={appUpdate.apply}
+          />
         )}
         <Breadcrumbs screen={screen} recipes={recipes} />
         {error && (

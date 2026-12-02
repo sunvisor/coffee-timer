@@ -179,7 +179,8 @@ are not included. Android and desktop browsers offer installation; on iPhone/iPa
 **Add to Home Screen**.
 
 The app checks for updates at startup, foreground resume, reconnection, and every minute while visible.
-A ready update appears on home. After confirmation, it waits for the new worker to take control before
+A ready update opens a modal on home that blocks navigation until the user updates.
+After confirmation, it waits for the new worker to take control before
 reloading. Updates activated in other tabs do not reload a timer or editor without approval on home.
 The development server disables service workers.
 

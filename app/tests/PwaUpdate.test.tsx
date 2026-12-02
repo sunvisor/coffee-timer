@@ -5,6 +5,7 @@ import { registerSW } from 'virtual:pwa-register'
 import { usePwaUpdate } from '../src/usePwaUpdate'
 import App from '../src/App'
 import { sampleRecipes } from '../src/recipes'
+import './dialog'
 
 vi.mock('virtual:pwa-register', () => ({ registerSW: vi.fn() }))
 const applyUpdate = vi.fn<() => Promise<void>>()
@@ -147,14 +148,33 @@ describe('PWA update notice', () => {
     const router = createMemoryRouter([{ path: '*', Component: App }])
     routers.push(router)
     render(<RouterProvider router={router} />)
+    return router
   }
 
-  it('shows the update button only at home, including after returning from brewing', async () => {
-    renderApp()
+  it('requires updating at home and blocks dismissal, buttons, and history navigation', async () => {
+    const router = renderApp()
+    fireEvent.click(screen.getByRole('button', { name: '設定' }))
+    fireEvent.click(screen.getByRole('button', { name: '戻る' }))
     act(() => options().onNeedRefresh?.())
-    expect(screen.getByRole('button', { name: '更新する' })).toBeTruthy()
+    const dialog = screen.getByRole('dialog', { name: '新しいバージョンがあります。' })
+    const cancel = new Event('cancel', { cancelable: true })
+    fireEvent(dialog, cancel)
+    expect(cancel.defaultPrevented).toBe(true)
+    expect(dialog.hasAttribute('open')).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: sampleRecipes[0].name }))
-    expect(screen.queryByRole('button', { name: '更新する' })).toBeNull()
+    expect(router.state.location.pathname).toBe('/')
+    await act(async () => router.navigate(-1))
+    expect(router.state.location.pathname).toBe('/')
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: '更新する' })))
+    expect(applyUpdate).toHaveBeenCalledOnce()
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: '更新中…' }).disabled).toBe(true)
+    act(() => options().onNeedReload?.())
+    expect(reload).toHaveBeenCalledOnce()
+  })
+
+  it('shows the update dialog after returning from brewing without interrupting the timer', async () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: sampleRecipes[0].name }))
     await act(async () => fireEvent.click(screen.getByRole('button', { name: '抽出開始' })))
     act(() => options().onNeedReload?.())
     expect(screen.getByRole('timer')).toBeTruthy()
@@ -165,6 +185,18 @@ describe('PWA update notice', () => {
     fireEvent.click(screen.getByRole('link', { name: 'ホーム' }))
     fireEvent.click(screen.getByRole('button', { name: '更新する' }))
     expect(reload).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the dialog open after failure and allows retrying', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    applyUpdate.mockRejectedValueOnce(new Error('Offline'))
+    renderApp()
+    act(() => options().onNeedRefresh?.())
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: '更新する' })))
+    expect(screen.getByRole('alert').textContent).toContain('更新できませんでした')
+    expect(screen.getByRole('dialog').hasAttribute('open')).toBe(true)
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: '更新する' })))
+    expect(applyUpdate).toHaveBeenCalledTimes(2)
   })
 
   it('keeps editing input intact when a new worker activates', () => {
