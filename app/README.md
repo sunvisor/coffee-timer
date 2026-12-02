@@ -183,6 +183,9 @@ A ready update opens a modal on home that blocks navigation until the user updat
 After confirmation, it waits for the new worker to take control before
 reloading. Updates activated in other tabs do not reload a timer or editor without approval on home.
 The development server disables service workers.
+To preview the update modal without deploying a new version, open
+`http://localhost:5173/?preview-update=1#/` on the development server. The **Update** button
+returns to the normal URL. This preview is disabled in production builds.
 
 Workbox's build dependency `glob` is overridden to a version with known vulnerabilities fixed.
 See [Vite PWA update behavior](https://vite-pwa-org.netlify.app/guide/prompt-for-update.html).
