@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { useRecipes } from '../src/useRecipes'
+import { useRecipes } from '../src/hooks/useRecipes'
 import { sampleRecipes, STORAGE_KEY } from '../src/recipes'
 
 beforeEach(() => localStorage.clear())

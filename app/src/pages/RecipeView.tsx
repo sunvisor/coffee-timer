@@ -1,47 +1,9 @@
-import { Markdown } from './Markdown'
-import { formatTime, totalPourAmount, totalSeconds, type Recipe } from './recipes'
-import { WaterAmountWarning } from './WaterAmountWarning'
-import { ScreenAwake } from './ScreenAwake'
-import { useI18n } from './useI18n'
-
-export function RecipeStats({
-  recipe,
-  seconds = totalSeconds(recipe),
-}: {
-  recipe: Recipe
-  seconds?: number
-}) {
-  const { t, number } = useI18n()
-  return (
-    <dl className="recipe-stats">
-      <div>
-        <dt>{t('recipe.coffee')}</dt>
-        <dd>
-          {number(recipe.coffee)}
-          <small> g</small>
-        </dd>
-      </div>
-      <div>
-        <dt>{t('recipe.water')}</dt>
-        <dd>
-          {number(recipe.water)}
-          <small> ml</small>
-        </dd>
-      </div>
-      <div>
-        <dt>{t('recipe.temperature')}</dt>
-        <dd>
-          {number(recipe.temperature)}
-          <small> ℃</small>
-        </dd>
-      </div>
-      <div>
-        <dt>{t('recipe.duration')}</dt>
-        <dd>{formatTime(seconds)}</dd>
-      </div>
-    </dl>
-  )
-}
+import { RecipeStats } from '../components/RecipeStats'
+import { Markdown } from '../components/Markdown'
+import { formatTime, totalPourAmount, type Recipe } from '../recipes'
+import { WaterAmountWarning } from '../components/WaterAmountWarning'
+import { ScreenAwake } from '../components/ScreenAwake'
+import { useI18n } from '../hooks/useI18n'
 
 export function RecipeView({
   recipe,

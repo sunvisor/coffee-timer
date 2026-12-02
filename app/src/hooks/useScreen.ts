@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useBeforeUnload, useBlocker, useLocation, useNavigate } from 'react-router-dom'
-import { newRecipe, type Recipe } from './recipes'
-import { resolveScreen, screenPath, type BrewScreen, type Screen } from './screens'
+import { newRecipe, type Recipe } from '../recipes'
+import { resolveScreen, screenPath, type BrewScreen, type Screen } from '../screens'
 
 function useNavigationGuard(active: boolean, updateRequired: boolean) {
   const blocker = useBlocker(({ historyAction }) =>

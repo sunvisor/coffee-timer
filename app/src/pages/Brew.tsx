@@ -1,11 +1,11 @@
 import { type CSSProperties } from 'react'
-import { Markdown } from './Markdown'
-import { BrewControls } from './BrewControls'
-import { ScreenAwake } from './ScreenAwake'
-import { formatTime, type Recipe } from './recipes'
-import { useBrew } from './useBrew'
-import { BrewCompletion } from './BrewCompletion'
-import { useI18n } from './useI18n'
+import { Markdown } from '../components/Markdown'
+import { BrewControls } from '../components/BrewControls'
+import { ScreenAwake } from '../components/ScreenAwake'
+import { formatTime, type Recipe } from '../recipes'
+import { useBrew } from '../hooks/useBrew'
+import { BrewCompletion } from '../components/BrewCompletion'
+import { useI18n } from '../hooks/useI18n'
 
 export function Brew({
   recipe,

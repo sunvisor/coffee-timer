@@ -1,11 +1,11 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { parseRecipes, type Recipe } from './recipes'
-import { createId } from './createId'
+import { parseRecipes, type Recipe } from '../recipes'
+import { createId } from '../createId'
 import { RecipeImport, type ImportMode } from './RecipeImport'
-import { errorText, TranslationError } from './i18n'
-import { useI18n } from './useI18n'
+import { errorText, TranslationError } from '../i18n'
+import { useI18n } from '../hooks/useI18n'
 
-export function Settings({
+export function RecipeBackup({
   recipes,
   onImport,
 }: {

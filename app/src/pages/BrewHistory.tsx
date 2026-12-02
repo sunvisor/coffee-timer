@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { BrewLogView } from './BrewLogView'
-import { logDate, MAX_LOGS, readBrewLogs, recipeFromLog } from './brewLogs'
-import type { Recipe } from './recipes'
-import { useI18n } from './useI18n'
+import { BrewLogView } from '../components/BrewLogView'
+import { logDate, MAX_LOGS, readBrewLogs, recipeFromLog } from '../brewLogs'
+import type { Recipe } from '../recipes'
+import { useI18n } from '../hooks/useI18n'
 
 function loadLogs() {
   try {

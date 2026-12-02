@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { isLanguage, languages, setLanguage, translate, type MessageKey } from './i18n'
-import { useI18n } from './useI18n'
+import { isLanguage, languages, setLanguage, translate, type MessageKey } from '../i18n'
+import { useI18n } from '../hooks/useI18n'
 
 function Bilingual({ message, multiline = false }: { message: MessageKey; multiline?: boolean }) {
   return (

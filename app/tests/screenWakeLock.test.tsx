@@ -2,8 +2,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import App from '../src/App'
-import { Brew } from '../src/Brew'
-import { ScreenAwake } from '../src/ScreenAwake'
+import { Brew } from '../src/pages/Brew'
+import { ScreenAwake } from '../src/components/ScreenAwake'
 import { keepScreenAwake } from '../src/screenWakeLock'
 import { sampleRecipes } from '../src/recipes'
 

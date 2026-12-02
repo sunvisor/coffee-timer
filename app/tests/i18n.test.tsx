@@ -15,7 +15,7 @@ import {
 } from '../src/i18n'
 import { durationText, LOG_STORAGE_KEY, logDate, readBrewLogs, saveBrewLog } from '../src/brewLogs'
 import { advanceBrew, createBrewSession, skipBrew } from '../src/brewSession'
-import { BrewLogSteps } from '../src/BrewLogView'
+import { BrewLogSteps } from '../src/components/BrewLogView'
 import { parseRecipes, sampleRecipes, STORAGE_KEY } from '../src/recipes'
 
 vi.mock('virtual:pwa-register', () => ({ registerSW: vi.fn(() => vi.fn()) }))

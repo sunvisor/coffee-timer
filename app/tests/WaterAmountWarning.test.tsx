@@ -1,8 +1,8 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { RecipeEditor } from '../src/RecipeEditor'
-import { RecipeView } from '../src/RecipeView'
-import { WaterAmountWarning } from '../src/WaterAmountWarning'
+import { RecipeEditor } from '../src/components/RecipeEditor'
+import { RecipeView } from '../src/pages/RecipeView'
+import { WaterAmountWarning } from '../src/components/WaterAmountWarning'
 import { sampleRecipes } from '../src/recipes'
 
 afterEach(cleanup)

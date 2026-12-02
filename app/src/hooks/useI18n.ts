@@ -6,7 +6,7 @@ import {
   translate,
   type MessageKey,
   type MessageParams,
-} from './i18n'
+} from '../i18n'
 
 export function useI18n() {
   const language = useSyncExternalStore(subscribeLanguage, getLanguage)

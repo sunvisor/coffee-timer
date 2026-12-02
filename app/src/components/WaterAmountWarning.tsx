@@ -1,5 +1,5 @@
-import { totalPourAmount, type Recipe } from './recipes'
-import { useI18n } from './useI18n'
+import { totalPourAmount, type Recipe } from '../recipes'
+import { useI18n } from '../hooks/useI18n'
 
 export function WaterAmountWarning({ recipe }: { recipe: Recipe }) {
   const { t } = useI18n()

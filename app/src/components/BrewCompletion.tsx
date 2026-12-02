@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrewLogSteps } from './BrewLogView'
-import { logDate, saveBrewLog, type BrewLog } from './brewLogs'
-import { useI18n } from './useI18n'
+import { logDate, saveBrewLog, type BrewLog } from '../brewLogs'
+import { useI18n } from '../hooks/useI18n'
 
 async function persist(log: BrewLog) {
   try {

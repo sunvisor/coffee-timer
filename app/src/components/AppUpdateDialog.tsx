@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useI18n } from './useI18n'
+import { useI18n } from '../hooks/useI18n'
 
 export function AppUpdateDialog({
   applying,
