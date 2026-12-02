@@ -41,7 +41,7 @@ and precached assets. Use the production preview or HTTPS deployment for device-
 
 ## Localization
 
-Japanese is the default. The globe icon beside Settings opens `/#/language`, a dedicated
+Japanese is the default. The language icon beside Settings opens `/#/language`, a dedicated
 language selector with Japanese and English captions. The preference is stored in
 `coffee-timer.language.v1`. Unsupported stored language codes fall back to Japanese.
 Changing language updates mounted components without navigating or discarding input.

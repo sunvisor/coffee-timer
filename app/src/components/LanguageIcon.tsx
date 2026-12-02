@@ -9,9 +9,8 @@ export function LanguageIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <circle cx="12" cy="12" r="9" />
-      <ellipse cx="12" cy="12" rx="4" ry="9" strokeWidth="1" />
-      <path d="M3 12h18M5 6.5h14M5 17.5h14" strokeWidth="1" />
+      <path d="M3 5h12M9 2v3M12 5c-1 5-4 8-9 11M5 8c2 4 5 7 9 8" />
+      <path d="m13 21 4-10 4 10M14.6 17h4.8" />
     </svg>
   )
 }
