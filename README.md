@@ -48,7 +48,7 @@ use the stop control to leave. Navigation outside the site and OS gestures canno
 
 ## Language
 
-Use the globe icon to the left of Settings on home to choose **日本語** or **English**.
+Use the language icon to the left of Settings on home to choose **日本語** or **English**.
 The language screen shows Japanese and English captions together. Japanese is the default.
 The choice is saved locally, applies immediately, and is shared with other open tabs.
 UI text, accessibility labels, dialogs, errors, dates, and durations follow the selected language.
