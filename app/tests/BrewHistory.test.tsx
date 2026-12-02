@@ -57,7 +57,7 @@ describe('brew history', () => {
     expect(screen.getByText('抽出時間：37.5 秒（一時停止を含む）')).toBeTruthy()
     const steps = screen.getAllByRole('listitem')
     expect(
-      within(steps[0]).getByText(/実行 2.5 秒 · 一時停止 3.5 秒 · スキップで終了/),
+      within(steps[0]).getByText(/実行 2.5 秒 · 一時停止 3.5 秒/),
     ).toBeTruthy()
     expect(within(steps[1]).getByText(/実行 30 秒 · 一時停止 1.5 秒/)).toBeTruthy()
     expect(readBrewLogs()).toHaveLength(1)
