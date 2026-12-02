@@ -1,7 +1,7 @@
 import type { Recipe } from './recipes'
 
 export type Screen =
-  | { type: 'home' | 'settings' | 'order' | 'logs' | 'not-found' }
+  | { type: 'home' | 'settings' | 'language' | 'order' | 'logs' | 'not-found' }
   | { type: 'log'; id: string }
   | { type: 'detail' | 'edit'; recipe: Recipe }
   | { type: 'brew'; recipe: Recipe; audio: AudioContext | null }
@@ -14,6 +14,8 @@ export function screenPath(screen: Screen, recipes: Recipe[]) {
       return '/'
     case 'settings':
       return '/settings'
+    case 'language':
+      return '/language'
     case 'order':
       return '/order'
     case 'logs':
@@ -41,6 +43,7 @@ export function resolveScreen(
 ): Screen {
   if (path === '/') return { type: 'home' }
   if (path === '/settings') return { type: 'settings' }
+  if (path === '/language') return { type: 'language' }
   if (path === '/order') return { type: 'order' }
   if (path === '/logs') return { type: 'logs' }
   const logMatch = /^\/logs\/([^/]+)$/.exec(path)

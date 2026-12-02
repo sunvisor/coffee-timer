@@ -31,7 +31,8 @@ and precached assets. Use the production preview or HTTPS deployment for device-
 
 ## Localization
 
-Japanese is the default. Settings provides a language selector; the preference is stored in
+Japanese is the default. The globe icon beside Settings opens `/#/language`, a dedicated
+language selector with Japanese and English captions. The preference is stored in
 `coffee-timer.language.v1`. Unsupported stored language codes fall back to Japanese.
 Changing language updates mounted components without navigating or discarding input.
 Language changes in another tab are synchronized through storage events.
@@ -52,7 +53,7 @@ Numbers use `Intl.NumberFormat`; record dates use the locale registered for the 
 2. Translate every key and keep the same named placeholders, such as `{count}` and `{name}`.
    Translate complete sentences rather than joining fragments that depend on word order.
 3. Import the catalog in `src/i18n.ts` and add its code, native display name, locale, and messages to
-   `languages`. The Settings selector and supported-language type are derived from this registry.
+   `languages`. The language selector and supported-language type are derived from this registry.
 4. Run tests, lint, and `check:pwa`. Catalog tests check key and placeholder parity for all registered
    languages; add UI coverage for any language-specific layout or formatting requirements.
 

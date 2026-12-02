@@ -15,6 +15,9 @@ export function Breadcrumbs({ screen, recipes }: { screen: Screen; recipes: Reci
   const saved = recipe && recipes.some((item) => item.id === recipe.id)
   const crumbs: Crumb[] = [home]
   switch (screen.type) {
+    case 'language':
+      crumbs.push({ label: '言語 / Language' })
+      break
     case 'settings':
       crumbs.push({ label: settings.label })
       break

@@ -13,6 +13,7 @@ import { RecipeEditor } from './RecipeEditor'
 import { RecipeOrder } from './RecipeOrder'
 import { RecipeStats, RecipeView } from './RecipeView'
 import { Settings } from './Settings'
+import { LanguageSettings } from './LanguageSettings'
 import { newRecipe, type Recipe } from './recipes'
 import { useRecipes } from './useRecipes'
 import { useScreen } from './useScreen'
@@ -159,6 +160,26 @@ function App() {
           <nav aria-label={t('nav.menu')}>
             <button
               className="icon-button"
+              onClick={() => setScreen({ type: 'language' })}
+              aria-label="言語 / Language"
+              title="言語 / Language"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <ellipse cx="12" cy="12" rx="4" ry="9" strokeWidth="1" />
+                <path d="M3 12h18M5 6.5h14M5 17.5h14" strokeWidth="1" />
+              </svg>
+            </button>
+            <button
+              className="icon-button"
               onClick={() => setScreen({ type: 'settings' })}
               aria-label={t('nav.settings')}
               title={t('nav.settings')}
@@ -243,6 +264,9 @@ function App() {
               onCancel={() => setScreen({ type: 'home' }, { replace: true })}
             />
           </>
+        )}
+        {screen.type === 'language' && (
+          <LanguageSettings onBack={() => setScreen({ type: 'home' })} />
         )}
         {screen.type === 'settings' && (
           <>
