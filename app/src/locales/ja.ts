@@ -150,7 +150,7 @@ export const ja = {
   'history.open': '抽出記録を見る',
   'history.detail': '記録の詳細',
   'history.recipeHint':
-    'レシピを保存する場合は、実測時間を秒単位で切り上げます。1秒未満は1秒とし、編集画面で確認して保存できます。',
+    'レシピを保存する場合は、実測時間を秒単位で切り上げ1秒未満は1秒とします。レシピは編集画面で確認してから保存できます。',
   'history.saveRecipe': 'レシピとして保存',
   'history.missing': '抽出記録が見つかりません',
   'history.limit': '新しい順に最大 {count} 件を保存します。容量に応じて古い記録から削除します。',
@@ -167,7 +167,7 @@ export const ja = {
   'history.duration': '抽出時間：{time}（一時停止を含む）',
   'history.actual': '実際 {actual} / 予定 {planned}',
   'history.breakdown': '実行 {active} · 一時停止 {paused}',
-  'history.skipped': ' · スキップで終了',
+  'history.active': '実行 {active}',
   'history.amount': ' · 注ぐ量 {amount} g',
   'history.amountHint': '注湯量はレシピの指定値です。実際に注いだ量は計測していません。',
   'history.started': '開始：',

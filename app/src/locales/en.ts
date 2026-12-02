@@ -169,7 +169,7 @@ export const en: Record<keyof typeof ja, string> = {
   'history.duration': 'Brew time: {time} (including pauses)',
   'history.actual': 'Actual {actual} / Planned {planned}',
   'history.breakdown': 'Running {active} · Paused {paused}',
-  'history.skipped': ' · Ended by skipping',
+  'history.active': 'Running {active}',
   'history.amount': ' · Water {amount} g',
   'history.amountHint':
     'Water amounts come from the recipe. The amount actually poured is not measured.',

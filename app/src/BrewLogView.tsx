@@ -25,11 +25,10 @@ export function BrewLogSteps({ log }: { log: BrewLog }) {
                   })}
                 </p>
                 <small>
-                  {t('history.breakdown', {
+                  {t(step.pausedMs > 0 ? 'history.breakdown' : 'history.active', {
                     active: durationText(step.activeMs),
                     paused: durationText(step.pausedMs),
                   })}
-                  {step.skipped && t('history.skipped')}
                   {task.type === 'pour' && t('history.amount', { amount: task.amount })}
                 </small>
               </div>

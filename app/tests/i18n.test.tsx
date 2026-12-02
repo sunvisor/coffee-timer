@@ -14,7 +14,8 @@ import {
   TranslationError,
 } from '../src/i18n'
 import { durationText, LOG_STORAGE_KEY, logDate, readBrewLogs, saveBrewLog } from '../src/brewLogs'
-import { advanceBrew, createBrewSession } from '../src/brewSession'
+import { advanceBrew, createBrewSession, skipBrew } from '../src/brewSession'
+import { BrewLogSteps } from '../src/BrewLogView'
 import { parseRecipes, sampleRecipes, STORAGE_KEY } from '../src/recipes'
 
 vi.mock('virtual:pwa-register', () => ({ registerSW: vi.fn(() => vi.fn()) }))
@@ -88,6 +89,36 @@ describe('translation catalogs', () => {
     vi.resetModules()
     expect((await import('../src/i18n')).getLanguage()).toBe('ja')
   })
+})
+
+describe('record timing captions', () => {
+  for (const language of ['ja', 'en'] as const) {
+    it(`omits zero pauses and skip markers but keeps nonzero pauses in ${language}`, () => {
+      setLanguage(language)
+      const session = createBrewSession(sampleRecipes[0], 0)
+      skipBrew(session, 2000)
+      advanceBrew(session, 150_000)
+      const log = session.log!
+      const view = render(<BrewLogSteps log={log} />)
+      expect(screen.queryByText(/一時停止 0 秒|Paused 0 s/)).toBeNull()
+      expect(screen.queryByText(/スキップで終了|Ended by skipping/)).toBeNull()
+      expect(
+        within(screen.getAllByRole('listitem')[0]).getByText(/実行 2 秒|Running 2 s/),
+      ).toBeTruthy()
+      view.rerender(
+        <BrewLogSteps
+          log={{
+            ...log,
+            steps: log.steps.map((step, index) =>
+              index === 0 ? { ...step, pausedMs: 3500 } : step,
+            ),
+          }}
+        />,
+      )
+      expect(screen.getByText(/一時停止 3.5 秒|Paused 3.5 s/)).toBeTruthy()
+      expect(log.steps[0].skipped).toBe(true)
+    })
+  }
 })
 
 describe('language settings', () => {
@@ -211,9 +242,10 @@ describe('language settings', () => {
     })
     expect(screen.getByRole('heading', { name: 'Enjoy your coffee.' })).toBeTruthy()
     expect(screen.getByText('Brew time: 2 s (including pauses)')).toBeTruthy()
-    expect(screen.getAllByText(/Ended by skipping/)).toHaveLength(sampleRecipes[0].tasks.length)
+    expect(screen.queryByText(/Ended by skipping/)).toBeNull()
     expect(readBrewLogs()).toHaveLength(1)
     expect(readBrewLogs()[0].recipe.name).toBe(sampleRecipes[0].name)
+    expect(readBrewLogs()[0].steps.every((step) => step.skipped)).toBe(true)
   })
 
   it('localizes existing record details and recipe conversion without changing stored snapshots', async () => {
