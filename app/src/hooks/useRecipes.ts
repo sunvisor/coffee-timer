@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { getSampleRecipes, parseRecipes, STORAGE_KEY, type Recipe } from './recipes'
-import { type MessageKey } from './i18n'
+import { getSampleRecipes, parseRecipes, STORAGE_KEY, type Recipe } from '../recipes'
+import { type MessageKey } from '../i18n'
 import { useI18n } from './useI18n'
 
 function loadRecipes(): {

@@ -1,7 +1,7 @@
 import { Markdown } from './Markdown'
-import { RecipeStats } from './RecipeView'
-import { durationText, logDate, logDuration, stepDuration, type BrewLog } from './brewLogs'
-import { useI18n } from './useI18n'
+import { RecipeStats } from './RecipeStats'
+import { durationText, logDate, logDuration, stepDuration, type BrewLog } from '../brewLogs'
+import { useI18n } from '../hooks/useI18n'
 
 export function BrewLogSteps({ log }: { log: BrewLog }) {
   const { t } = useI18n()

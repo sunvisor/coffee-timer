@@ -29,6 +29,16 @@ Tests use Vitest, Testing Library, and jsdom. `build` runs TypeScript checks and
 `check:pwa` also validates the manifest, PNG sizes, service worker registration, update activation,
 and precached assets. Use the production preview or HTTPS deployment for device-level PWA checks.
 
+## Source layout
+
+- `src/App.tsx`: application state and screen composition
+- `src/pages/`: screen layouts, including home, recipe details and editing, brewing, records,
+  settings, and language selection
+- `src/components/`: reusable UI, including the header, icons, cup art, recipe forms and statistics
+- `src/hooks/`: custom React hooks for recipes, navigation, brewing, updates, and localization
+- `src/locales/`: translation catalogs
+- `src/*.ts`: shared types, storage, validation, and browser utilities
+
 ## Localization
 
 Japanese is the default. The globe icon beside Settings opens `/#/language`, a dedicated
@@ -40,7 +50,7 @@ Language changes in another tab are synchronized through storage events.
 - `src/locales/ja.ts`: source message keys and Japanese text
 - `src/locales/en.ts`: English catalog, checked against the source keys by TypeScript
 - `src/i18n.ts`: language registry, persistence, interpolation, formatting, and localized errors
-- `src/useI18n.ts`: React subscription and translation helpers
+- `src/hooks/useI18n.ts`: React subscription and translation helpers
 
 Components use `useI18n()` and `t('message.key', { parameter: value })`. Plain TypeScript helpers use
 `translate()`. Use `TranslationError` for errors that must remain translatable after a language change.

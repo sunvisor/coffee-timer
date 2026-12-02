@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import { closeAudio, prepareAudio } from './audio'
-import type { Recipe } from './recipes'
+import { closeAudio, prepareAudio } from '../audio'
+import type { Recipe } from '../recipes'
 
 type OnStart = (recipe: Recipe, audio: AudioContext | null, failed: boolean) => void
 

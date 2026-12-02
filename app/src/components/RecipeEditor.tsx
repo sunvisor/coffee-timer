@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react'
-import { newTask, type BrewTask, type Recipe } from './recipes'
+import { newTask, type BrewTask, type Recipe } from '../recipes'
 import { WaterAmountWarning } from './WaterAmountWarning'
 import { OrderButton } from './OrderButton'
-import { useI18n } from './useI18n'
+import { useI18n } from '../hooks/useI18n'
 
 type Props = { initial: Recipe; onSave: (recipe: Recipe) => void; onCancel: () => void }
 type NumberFieldProps = {

@@ -2,8 +2,8 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from '../src/App'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
-import { Brew } from '../src/Brew'
-import { Settings } from '../src/Settings'
+import { Brew } from '../src/pages/Brew'
+import { RecipeBackup } from '../src/components/RecipeBackup'
 import { parseRecipes, sampleRecipes, STORAGE_KEY } from '../src/recipes'
 
 const routers: ReturnType<typeof createMemoryRouter>[] = []
@@ -217,7 +217,7 @@ describe('backup import', () => {
       },
     )
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
-    render(<Settings recipes={sampleRecipes} onImport={vi.fn()} />)
+    render(<RecipeBackup recipes={sampleRecipes} onImport={vi.fn()} />)
     fireEvent.click(screen.getByRole('button', { name: '保存する' }))
     expect(click).toHaveBeenCalledOnce()
     expect(exported?.type).toBe('application/json')
@@ -233,7 +233,7 @@ describe('backup import', () => {
 
   it('rejects invalid backup data without calling the save handler', async () => {
     const onImport = vi.fn()
-    render(<Settings recipes={sampleRecipes} onImport={onImport} />)
+    render(<RecipeBackup recipes={sampleRecipes} onImport={onImport} />)
     fireEvent.change(screen.getByLabelText('レシピファイル'), {
       target: { files: [{ size: 10, text: async () => '[{"name":"invalid"}]' }] },
     })
@@ -246,7 +246,7 @@ describe('backup import', () => {
   it('imports validated backups only after confirming replacement', async () => {
     const onImport = vi.fn(() => true)
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
-    render(<Settings recipes={sampleRecipes} onImport={onImport} />)
+    render(<RecipeBackup recipes={sampleRecipes} onImport={onImport} />)
     await selectBackup()
     expect(onImport).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('radio', { name: /現在のレシピをすべて置き換える/ }))
@@ -284,7 +284,7 @@ describe('backup import', () => {
 
   it('cancels the preview without saving and defaults to add on the next selection', async () => {
     const onImport = vi.fn()
-    render(<Settings recipes={sampleRecipes} onImport={onImport} />)
+    render(<RecipeBackup recipes={sampleRecipes} onImport={onImport} />)
     await selectBackup()
     fireEvent.click(screen.getByRole('radio', { name: /現在のレシピをすべて置き換える/ }))
     fireEvent.click(screen.getByRole('button', { name: 'キャンセル' }))
@@ -298,7 +298,7 @@ describe('backup import', () => {
 
   it('keeps the preview and reports no success when storage cannot be saved', async () => {
     const onImport = vi.fn(() => false)
-    render(<Settings recipes={sampleRecipes} onImport={onImport} />)
+    render(<RecipeBackup recipes={sampleRecipes} onImport={onImport} />)
     await selectBackup()
     fireEvent.click(screen.getByRole('button', { name: '1 件を追加する' }))
     expect(onImport).toHaveBeenCalledOnce()
@@ -309,7 +309,7 @@ describe('backup import', () => {
   it('allows replacing the list with an empty backup after confirmation', async () => {
     const onImport = vi.fn(() => true)
     vi.spyOn(window, 'confirm').mockReturnValue(true)
-    render(<Settings recipes={sampleRecipes} onImport={onImport} />)
+    render(<RecipeBackup recipes={sampleRecipes} onImport={onImport} />)
     await selectBackup('[]')
     fireEvent.click(screen.getByRole('radio', { name: /現在のレシピをすべて置き換える/ }))
     fireEvent.click(screen.getByRole('button', { name: '0 件に置き換える' }))

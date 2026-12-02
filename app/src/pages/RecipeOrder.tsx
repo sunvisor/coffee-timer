@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import type { Recipe } from './recipes'
-import { OrderButton } from './OrderButton'
-import { useI18n } from './useI18n'
+import type { Recipe } from '../recipes'
+import { OrderButton } from '../components/OrderButton'
+import { useI18n } from '../hooks/useI18n'
 
 type Props = {
   recipes: Recipe[]

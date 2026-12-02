@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { registerSW } from 'virtual:pwa-register'
-import { usePwaUpdate } from '../src/usePwaUpdate'
+import { usePwaUpdate } from '../src/hooks/usePwaUpdate'
 import App from '../src/App'
 import { sampleRecipes } from '../src/recipes'
 import './dialog'
