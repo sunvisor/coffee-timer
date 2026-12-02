@@ -73,20 +73,30 @@ main {
   padding: 65px 42px 65px 0;
   gap: 30px;
 }
-.update-notice {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-  padding: 16px;
-  background: #ece6dc;
-  border-radius: 8px;
+.update-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100svh - 32px);
+  box-sizing: border-box;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg, #faf8f4);
+  color: inherit;
+  box-shadow: 0 24px 80px #0003;
 }
-.update-notice .error {
+.update-dialog::backdrop {
+  background: #211a14aa;
+}
+.update-dialog h2 {
+  margin: 16px 0;
+}
+.update-dialog p {
+  line-height: 1.8;
+}
+.update-dialog button {
   width: 100%;
-  margin: 0;
+  min-height: 48px;
+  margin-top: 16px;
 }
 .eyebrow {
   display: block;

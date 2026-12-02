@@ -102,6 +102,7 @@ export const ja = {
   'audio.unsupported': 'このブラウザーは通知音に対応していません。',
   'audio.failed': '通知音を有効にできませんでした。画面で残り時間を確認してください。',
   'update.available': '新しいバージョンがあります。',
+  'update.required': '続けるには、アプリを更新してください。保存済みのレシピや抽出記録はそのまま引き継がれます。',
   'update.apply': '更新する',
   'update.applying': '更新中…',
   'update.failed': '更新できませんでした。接続を確認して、もう一度お試しください。',

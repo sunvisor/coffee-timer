@@ -103,6 +103,7 @@ export const en: Record<keyof typeof ja, string> = {
   'audio.unsupported': 'This browser does not support notification tones.',
   'audio.failed': 'Could not enable the tones. Follow the remaining time on screen.',
   'update.available': 'A new version is available.',
+  'update.required': 'Please update the app to continue. Your saved recipes and brew records will be kept.',
   'update.apply': 'Update',
   'update.applying': 'Updating…',
   'update.failed': 'Could not update. Check your connection and try again.',

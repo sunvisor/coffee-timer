@@ -279,3 +279,4 @@ describe('language settings', () => {
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeTruthy()
   })
 })
+import './dialog'
