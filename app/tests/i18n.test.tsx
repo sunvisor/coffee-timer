@@ -249,7 +249,7 @@ describe('language settings', () => {
   })
 
   it('localizes existing record details and recipe conversion without changing stored snapshots', async () => {
-    const session = createBrewSession(sampleRecipes[0], Date.parse('2026-11-28T00:00:00Z'))
+    const session = createBrewSession(sampleRecipes[0], new Date(2026, 10, 28, 3, 4, 5).getTime())
     advanceBrew(session, session.startedAt + 150_000)
     await saveBrewLog(session.log!)
     const saved = localStorage.getItem(LOG_STORAGE_KEY)
@@ -262,7 +262,9 @@ describe('language settings', () => {
       logDate(session.log!.startedAt),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Save as recipe' }))
-    expect(screen.getByLabelText<HTMLInputElement>('Recipe name').value).toContain('(brew record)')
+    expect(screen.getByLabelText<HTMLInputElement>('Recipe name').value).toBe(
+      `${sampleRecipes[0].name} (2026-11-28 03:04:05)`,
+    )
     expect(within(screen.getAllByRole('group')[0]).getByLabelText('Time (seconds)')).toBeTruthy()
     expect(localStorage.getItem(LOG_STORAGE_KEY)).toBe(saved)
   })
