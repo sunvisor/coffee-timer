@@ -133,11 +133,26 @@ export async function saveBrewLog(log: BrewLog) {
   }
 }
 
+function recipeTimestamp(value: string) {
+  const date = new Date(value)
+  const pad = (part: number) => String(part).padStart(2, '0')
+  const day = [
+    String(date.getFullYear()).padStart(4, '0'),
+    pad(date.getMonth() + 1),
+    pad(date.getDate()),
+  ].join('-')
+  const time = [date.getHours(), date.getMinutes(), date.getSeconds()].map(pad).join(':')
+  return `${day} ${time}`
+}
+
 export function recipeFromLog(log: BrewLog): Recipe {
+  const timestamp = recipeTimestamp(log.startedAt)
+  const suffixLength = translate('history.recipeName', { name: '', timestamp }).length
+  const name = log.recipe.name.slice(0, 100 - suffixLength)
   return {
     ...log.recipe,
     id: createId(),
-    name: translate('history.recipeName', { name: log.recipe.name }).slice(0, 100),
+    name: translate('history.recipeName', { name, timestamp }),
     tasks: log.recipe.tasks.map((task, index) => ({
       ...task,
       id: createId(),

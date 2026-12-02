@@ -124,9 +124,10 @@ The completion screen displays actual steps. Settings links to the record list a
 `/#/logs` and `/#/logs/{id}`. Records retain the original contents even after a recipe is edited or deleted.
 Water amounts are specified recipe values; no scale measurements are recorded.
 
-**Save as recipe** creates a new ID and opens an editable copy. Step durations include both active and
-paused time, rounded up to whole seconds with a minimum of one second. If a step exceeds 86400 seconds,
-adjust it in the editor before saving.
+**Save as recipe** creates a new ID and opens an editable copy.
+The default name appends the brew start time in local `yyyy-mm-dd hh:mm:ss` (24-hour) format.
+Step durations include both active and paused time, rounded up to whole seconds with a minimum of one
+second. If a step exceeds 86400 seconds, adjust it in the editor before saving.
 
 Records are stored separately under `coffee-timer.brew-logs.v1`. Retention keeps the latest 100 entries
 and limits JSON length times two to 1,000,000 bytes. Oldest start timestamps are removed first.

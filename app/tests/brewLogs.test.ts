@@ -133,4 +133,22 @@ describe('brew log storage', () => {
     expect(parseRecipes([recipe])).toEqual([recipe])
     expect(log.recipe.tasks[0].seconds).toBe(10)
   })
+
+  it('names recipes using the local brew start time with zero-padded date and time', () => {
+    const log = makeLog()
+    log.startedAt = new Date(2026, 0, 2, 3, 4, 5).toISOString()
+    expect(recipeFromLog(log).name).toBe(`${log.recipe.name}（2026-01-02 03:04:05）`)
+    log.startedAt = new Date(2026, 10, 28, 0, 0, 0).toISOString()
+    expect(recipeFromLog(log).name).toBe(`${log.recipe.name}（2026-11-28 00:00:00）`)
+  })
+
+  it('keeps the timestamp when truncating a long recipe name', () => {
+    const log = makeLog()
+    log.recipe.name = 'a'.repeat(100)
+    log.startedAt = new Date(2026, 0, 2, 3, 4, 5).toISOString()
+    const recipe = recipeFromLog(log)
+    expect(recipe.name).toHaveLength(100)
+    expect(recipe.name).toMatch(/（2026-01-02 03:04:05）$/)
+    expect(log.recipe.name).toHaveLength(100)
+  })
 })

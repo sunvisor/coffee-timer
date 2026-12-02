@@ -162,7 +162,7 @@ export const ja = {
   'history.retry': '記録の保存を再試行',
   'history.invalid': '抽出記録の形式が正しくありません。保存データを確認してください。',
   'history.large': 'この抽出記録は大きすぎるため保存できません。',
-  'history.recipeName': '{name}（抽出記録）',
+  'history.recipeName': '{name}（{timestamp}）',
   'history.steps': '実際の抽出手順',
   'history.duration': '抽出時間：{time}（一時停止を含む）',
   'history.actual': '実際 {actual} / 予定 {planned}',

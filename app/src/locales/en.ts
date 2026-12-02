@@ -164,7 +164,7 @@ export const en: Record<keyof typeof ja, string> = {
   'history.retry': 'Retry saving record',
   'history.invalid': 'Invalid brew record format. Check the saved data.',
   'history.large': 'This brew record is too large to save.',
-  'history.recipeName': '{name} (brew record)',
+  'history.recipeName': '{name} ({timestamp})',
   'history.steps': 'Actual brewing steps',
   'history.duration': 'Brew time: {time} (including pauses)',
   'history.actual': 'Actual {actual} / Planned {planned}',
