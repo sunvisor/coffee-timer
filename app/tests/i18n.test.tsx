@@ -124,9 +124,13 @@ describe('record timing captions', () => {
 describe('language settings', () => {
   it('switches immediately, persists the choice, updates metadata and localizes the unsaved sample', () => {
     const view = renderApp()
-    fireEvent.click(screen.getByRole('button', { name: '設定' }))
-    fireEvent.change(screen.getByLabelText('言語'), { target: { value: 'en' } })
-    expect(screen.getByRole('heading', { name: 'Settings' })).toBeTruthy()
+    const languageButton = screen.getByRole('button', { name: '言語 / Language' })
+    const settingsButton = screen.getByRole('button', { name: '設定' })
+    expect(languageButton.compareDocumentPosition(settingsButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    fireEvent.click(languageButton)
+    expect(screen.getByRole('heading', { name: '言語 / Language' })).toBeTruthy()
+    expect(screen.getByText('Choose the language used in the app.')).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('言語 / Language'), { target: { value: 'en' } })
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe('en')
     expect(document.documentElement.lang).toBe('en')
     expect(screen.getByRole('link', { name: 'About this app' }).getAttribute('href')).toBe(
@@ -140,14 +144,17 @@ describe('language settings', () => {
     ).toBeTruthy()
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
     view.unmount()
-    renderApp(['/settings'])
-    expect(screen.getByLabelText<HTMLSelectElement>('Language').value).toBe('en')
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'ja' } })
+    renderApp(['/language'])
+    expect(screen.getByLabelText<HTMLSelectElement>('言語 / Language').value).toBe('en')
+    fireEvent.change(screen.getByLabelText('言語 / Language'), { target: { value: 'ja' } })
     expect(document.documentElement.lang).toBe('ja')
     expect(screen.getByRole('link', { name: 'このアプリについて' }).getAttribute('href')).toBe(
       '/about/',
     )
-    expect(screen.getByRole('heading', { name: '設定' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '戻る / Back' }))
+    expect(screen.getByRole('heading', { name: /マイレシピ/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '設定' }))
+    expect(screen.queryByRole('combobox')).toBeNull()
   })
 
   it('keeps saved recipes unchanged and handles English editing, warnings, and ordering', () => {
@@ -188,14 +195,15 @@ describe('language settings', () => {
   })
 
   it('reports a failed preference save and retains the current language', () => {
-    renderApp(['/settings'])
+    renderApp(['/language'])
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('Denied')
     })
-    fireEvent.change(screen.getByLabelText('言語'), { target: { value: 'en' } })
+    fireEvent.change(screen.getByLabelText('言語 / Language'), { target: { value: 'en' } })
     expect(screen.getByRole('alert').textContent).toContain('言語設定を保存できませんでした')
-    expect(screen.getByLabelText<HTMLSelectElement>('言語').value).toBe('ja')
+    expect(screen.getByRole('alert').textContent).toContain('Could not save the language setting')
+    expect(screen.getByLabelText<HTMLSelectElement>('言語 / Language').value).toBe('ja')
     expect(getLanguage()).toBe('ja')
   })
 
@@ -205,7 +213,7 @@ describe('language settings', () => {
       target: { files: [{ size: 10, text: async () => '[{"name":"invalid"}]' }] },
     })
     await screen.findByRole('alert')
-    fireEvent.change(screen.getByLabelText('言語'), { target: { value: 'en' } })
+    act(() => setLanguage('en'))
     expect(screen.getByRole('alert').textContent).toContain('Invalid recipe data')
     fireEvent.change(screen.getByLabelText('Recipe file'), {
       target: {
@@ -218,7 +226,7 @@ describe('language settings', () => {
     expect(screen.getByRole('radio', { name: /Add to current recipes/ })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Add recipes (1)' }))
     expect(screen.getByRole('status').textContent).toBe('Recipes added: 1. Total: 2.')
-    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'ja' } })
+    act(() => setLanguage('ja'))
     expect(screen.getByRole('status').textContent).toBe(
       '1 件を追加しました。合計 2 件になりました。',
     )

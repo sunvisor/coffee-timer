@@ -2,7 +2,7 @@ import { useRef, useState, type ChangeEvent } from 'react'
 import { parseRecipes, type Recipe } from './recipes'
 import { createId } from './createId'
 import { RecipeImport, type ImportMode } from './RecipeImport'
-import { errorText, isLanguage, languages, setLanguage, TranslationError } from './i18n'
+import { errorText, TranslationError } from './i18n'
 import { useI18n } from './useI18n'
 
 export function Settings({
@@ -12,13 +12,12 @@ export function Settings({
   recipes: Recipe[]
   onImport: (recipes: Recipe[]) => boolean
 }) {
-  const { t, language } = useI18n()
+  const { t } = useI18n()
   const input = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<{ mode: ImportMode; count: number; total: number } | null>(
     null,
   )
   const [error, setError] = useState<unknown>(null)
-  const [languageError, setLanguageError] = useState(false)
   const [pending, setPending] = useState<{ filename: string; recipes: Recipe[] } | null>(null)
   function download() {
     const url = URL.createObjectURL(
@@ -64,37 +63,6 @@ export function Settings({
   }
   return (
     <div className="settings">
-      <section className="panel">
-        <h2>{t('settings.language')}</h2>
-        <p>{t('settings.languageHint')}</p>
-        <label>
-          {t('settings.language')}
-          <select
-            value={language}
-            onChange={(event) => {
-              if (!isLanguage(event.target.value)) return
-              try {
-                setLanguage(event.target.value)
-                setLanguageError(false)
-              } catch (reason) {
-                console.warn('Could not save language preference', reason)
-                setLanguageError(true)
-              }
-            }}
-          >
-            {Object.entries(languages).map(([code, value]) => (
-              <option key={code} value={code} lang={code}>
-                {value.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {languageError && (
-          <p className="error" role="alert">
-            {t('settings.languageFailed')}
-          </p>
-        )}
-      </section>
       <section className="panel">
         <span className="eyebrow">{t('eyebrow.backup')}</span>
         <h2>{t('settings.title')}</h2>

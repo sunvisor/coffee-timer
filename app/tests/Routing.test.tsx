@@ -21,6 +21,19 @@ afterEach(() => {
 })
 
 describe('screen routing', () => {
+  it('routes to language selection and supports direct visits and history navigation', async () => {
+    const router = renderApp(['/language'])
+    expect(screen.getByRole('heading', { name: '言語 / Language' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '戻る / Back' }))
+    expect(router.state.location.pathname).toBe('/')
+    fireEvent.click(screen.getByRole('button', { name: '言語 / Language' }))
+    expect(router.state.location.pathname).toBe('/language')
+    await act(async () => router.navigate(-1))
+    expect(router.state.location.pathname).toBe('/')
+    await act(async () => router.navigate(1))
+    expect(screen.getByRole('heading', { name: '言語 / Language' })).toBeTruthy()
+  })
+
   it('uses browser back and forward to move between recipe and settings screens', async () => {
     const router = renderApp()
     expect(screen.getByRole('banner')).toBeTruthy()
