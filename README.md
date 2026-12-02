@@ -111,6 +111,36 @@ and precached assets. Output is written to `app/dist`.
 using Node.js 24. It installs dependencies and runs lint, tests, type checks, the production build, and
 PWA checks. Older runs for the same PR are cancelled. Pushes and merges to main do not trigger CI.
 
+## Releases
+
+[Release Please](https://github.com/googleapis/release-please-action) manages version updates and
+tags through a separate [release workflow](.github/workflows/release-please.yml).
+On pushes to `main`, it creates or updates a release PR for `app`. Review and merge that PR to create
+the `vX.Y.Z` tag and GitHub Release. The PR updates `app/package.json`, `app/package-lock.json`,
+`app/CHANGELOG.md`, and `.release-please-manifest.json`; the app footer follows the package version.
+Do not manually bump these versions or create release tags for normal releases.
+
+Use Conventional Commits for changes included in `app`:
+
+- `fix: ...` produces a patch release, for example 1.0.8 to 1.0.9.
+- `feat: ...` produces a minor release, for example 1.0.8 to 1.1.0.
+- `feat!: ...` or a `BREAKING CHANGE:` footer produces a major release.
+- `docs: ...` and `chore: ...` alone do not create a release PR.
+
+Keep these prefixes in the final commit messages on `main`, including PR titles when squash merging.
+The existing `v1.0.8` commit is the bootstrap boundary, so its changes are not released again.
+The deployment helper in `deploy` is not versioned by Release Please. Releases do not deploy the site.
+
+The workflow uses `GITHUB_TOKEN` by default and needs Contents, Issues, and Pull requests write
+permissions. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve
+pull requests** in the repository. Release Please does not automatically approve or merge PRs.
+
+PRs and tags created with `GITHUB_TOKEN` do not trigger other GitHub Actions workflows. To run the
+existing PR checks automatically on release PRs, configure the optional `RELEASE_PLEASE_TOKEN`
+Actions secret with a fine-grained personal access token for this repository (Contents, Issues,
+and Pull requests: read/write). Keep credentials out of commits.
+You can rerun the release workflow manually on `main` with **Run workflow**.
+
 ## Installation and updates
 
 After the first successful HTTPS load and service worker setup, the app works offline.
