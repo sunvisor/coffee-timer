@@ -26,7 +26,9 @@ function watchForUpdates(registration: ServiceWorkerRegistration | undefined) {
 
 export function usePwaUpdate(safeToReload: boolean) {
   const { t } = useI18n()
-  const [ready, setReady] = useState(false)
+  const preview = import.meta.env.DEV &&
+    new URLSearchParams(window.location.search).get('preview-update') === '1'
+  const [ready, setReady] = useState(preview)
   const [activated, setActivated] = useState(false)
   const [applying, setApplying] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -65,6 +67,12 @@ export function usePwaUpdate(safeToReload: boolean) {
 
   async function apply() {
     if (!ready || !safeToReload || applying || !update.current) return
+    if (preview) {
+      const url = new URL(window.location.href)
+      url.searchParams.delete('preview-update')
+      window.location.replace(url.href)
+      return
+    }
     setFailed(false)
     setApplying(true)
     try {

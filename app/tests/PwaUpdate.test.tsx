@@ -36,6 +36,20 @@ afterEach(() => {
 })
 
 describe('PWA update lifecycle', () => {
+  it('previews the dialog in development and returns to the normal URL on update', async () => {
+    const replace = vi.fn()
+    vi.stubGlobal('window', new Proxy(window, {
+      get: (target, key) => key === 'location'
+        ? { search: '?preview-update=1', href: 'http://localhost:5173/?preview-update=1#/', replace }
+        : Reflect.get(target, key),
+    }))
+    const { result } = renderHook(() => usePwaUpdate(true))
+    expect(result.current.ready).toBe(true)
+    await act(async () => result.current.apply())
+    expect(replace).toHaveBeenCalledWith('http://localhost:5173/#/')
+    expect(applyUpdate).not.toHaveBeenCalled()
+  })
+
   it('checks every minute while visible and online and stops after unmount', async () => {
     vi.useFakeTimers()
     const check = vi.fn().mockResolvedValue(undefined)
