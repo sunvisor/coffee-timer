@@ -42,6 +42,17 @@ afterEach(() => {
 })
 
 describe('brew history', () => {
+  it('opens records from the home icon instead of settings', () => {
+    const { router } = renderApp()
+    const menu = screen.getByRole('navigation', { name: 'メインメニュー' })
+    fireEvent.click(within(menu).getByRole('button', { name: '抽出記録を見る' }))
+    expect(router.state.location.pathname).toBe('/logs')
+    fireEvent.click(screen.getByRole('button', { name: '戻る' }))
+    expect(router.state.location.pathname).toBe('/')
+    fireEvent.click(screen.getByRole('button', { name: '設定' }))
+    expect(screen.queryByRole('button', { name: '抽出記録を見る' })).toBeNull()
+  })
+
   it('shows and saves actual steps, then creates a recipe using the measured durations', async () => {
     vi.useFakeTimers()
     renderApp(['/recipes/house-blend'])
@@ -54,6 +65,10 @@ describe('brew history', () => {
     fireEvent.click(screen.getByRole('button', { name: '再開する' }))
     await act(async () => vi.advanceTimersByTime(30_000))
     expect(screen.getByRole('heading', { name: '実際の抽出手順' })).toBeTruthy()
+    const message = screen.getByText('お疲れ様でした。淹れたての一杯を楽しんでください。')
+    const actions = message.nextElementSibling
+    expect(actions?.contains(screen.getByRole('button', { name: 'レシピに戻る' }))).toBe(true)
+    expect(actions?.contains(screen.getByRole('button', { name: 'ホームに戻る' }))).toBe(true)
     expect(screen.getByText('抽出時間：37.5 秒（一時停止を含む）')).toBeTruthy()
     const steps = screen.getAllByRole('listitem')
     expect(
@@ -66,7 +81,6 @@ describe('brew history', () => {
     expect(log.steps[0]).toMatchObject({ activeMs: 2500, pausedMs: 3500, skipped: true })
 
     fireEvent.click(screen.getByRole('button', { name: 'ホームに戻る' }))
-    fireEvent.click(screen.getByRole('button', { name: '設定' }))
     fireEvent.click(screen.getByRole('button', { name: '抽出記録を見る' }))
     fireEvent.click(screen.getByRole('button', { name: /実測テスト/ }))
     expect(screen.getByRole('heading', { name: '実測テスト' })).toBeTruthy()
@@ -95,12 +109,13 @@ describe('brew history', () => {
     await act(async () => router.navigate(-1))
     expect(screen.getByRole('heading', { name: recipe.name })).toBeTruthy()
     view.unmount()
-    renderApp([`/logs/${log.id}`])
+    const reloaded = renderApp([`/logs/${log.id}`])
     expect(screen.getByRole('heading', { name: recipe.name })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '戻る' }))
     expect(screen.getByRole('heading', { name: '抽出記録' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '戻る' }))
-    expect(screen.getByRole('heading', { name: '設定' })).toBeTruthy()
+    expect(reloaded.router.state.location.pathname).toBe('/')
+    expect(screen.getByRole('button', { name: '抽出記録を見る' })).toBeTruthy()
   })
 
   it('shows an empty list and explains missing or unreadable logs', async () => {

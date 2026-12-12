@@ -729,6 +729,7 @@ main {
   margin: 24px 0;
 }
 .completion-actions {
+  margin-top: 8px;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -770,6 +771,7 @@ main {
   }
   .site-header {
     padding: 20px 0;
+    gap: 8px;
   }
   .brand {
     font-size: 1.3rem;
@@ -779,7 +781,7 @@ main {
     display: none;
   }
   .site-header nav {
-    gap: 8px;
+    gap: 4px;
   }
   .icon-button {
     padding: 4px 6px;

@@ -38,6 +38,12 @@ export function BrewCompletion({
       <span className="eyebrow">{t('eyebrow.complete')}</span>
       <h1>{t('brew.complete')}</h1>
       <p>{t('brew.enjoy')}</p>
+      <div className="actions completion-actions">
+        <button className="primary" onClick={onExit}>
+          {t('brew.back')}
+        </button>
+        <button onClick={onHome}>{t('nav.home')}</button>
+      </div>
       <p className="completion-summary">
         {log.recipe.name} · {logDate(log.startedAt)}
         <br />
@@ -52,12 +58,6 @@ export function BrewCompletion({
         </div>
       )}
       <BrewLogSteps log={log} />
-      <div className="actions completion-actions">
-        <button className="primary" onClick={onExit}>
-          {t('brew.back')}
-        </button>
-        <button onClick={onHome}>{t('nav.home')}</button>
-      </div>
     </section>
   )
 }

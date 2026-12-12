@@ -1,15 +1,18 @@
 import { useI18n } from '../hooks/useI18n'
 import { LanguageIcon } from './LanguageIcon'
 import { SettingsIcon } from './SettingsIcon'
+import { BrewHistoryIcon } from './BrewHistoryIcon'
 
 export function SiteHeader({
   onHome,
   onLanguage,
   onSettings,
+  onLogs,
 }: {
   onHome: () => void
   onLanguage: () => void
   onSettings: () => void
+  onLogs: () => void
 }) {
   const { t } = useI18n()
   return (
@@ -23,6 +26,14 @@ export function SiteHeader({
         </span>
       </button>
       <nav aria-label={t('nav.menu')}>
+        <button
+          className="icon-button"
+          onClick={onLogs}
+          aria-label={t('history.open')}
+          title={t('history.open')}
+        >
+          <BrewHistoryIcon />
+        </button>
         <button
           className="icon-button"
           onClick={onLanguage}

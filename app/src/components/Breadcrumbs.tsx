@@ -22,10 +22,10 @@ export function Breadcrumbs({ screen, recipes }: { screen: Screen; recipes: Reci
       crumbs.push({ label: settings.label })
       break
     case 'logs':
-      crumbs.push(settings, { label: history.label })
+      crumbs.push({ label: history.label })
       break
     case 'log':
-      crumbs.push(settings, history, { label: t('history.detail') })
+      crumbs.push(history, { label: t('history.detail') })
       break
     case 'detail':
       crumbs.push({ label: screen.recipe.name })

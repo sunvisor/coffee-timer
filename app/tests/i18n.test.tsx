@@ -262,7 +262,7 @@ describe('language settings', () => {
     await saveBrewLog(session.log!)
     const saved = localStorage.getItem(LOG_STORAGE_KEY)
     setLanguage('en')
-    renderApp(['/settings'])
+    renderApp()
     fireEvent.click(screen.getByRole('button', { name: 'View brew records' }))
     fireEvent.click(screen.getByRole('button', { name: /いつものハンドドリップ/ }))
     expect(screen.getByRole('heading', { name: 'Actual brewing steps' })).toBeTruthy()
