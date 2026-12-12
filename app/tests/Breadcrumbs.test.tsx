@@ -25,24 +25,21 @@ afterEach(() => {
 })
 
 describe('breadcrumb navigation', () => {
-  it('shows the settings hierarchy with one current page and links to each parent', () => {
+  it('links the record list directly to home with one current page', () => {
     const router = renderApp('/logs')
     const nav = screen.getByRole('navigation', { name: 'パンくずリスト' })
     const links = within(nav).getAllByRole('link')
-    expect(links.map((link) => link.textContent)).toEqual(['ホーム', '設定'])
+    expect(links.map((link) => link.textContent)).toEqual(['ホーム'])
     expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe('抽出記録')
-    expect(within(nav).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(nav).getAllByRole('listitem')).toHaveLength(2)
     expect(screen.queryByRole('button', { name: 'ホームに戻る' })).toBeNull()
     expect(screen.queryByRole('button', { name: '設定に戻る' })).toBeNull()
-    fireEvent.click(within(nav).getByRole('link', { name: '設定' }))
-    expect(router.state.location.pathname).toBe('/settings')
-    expect(screen.getByRole('heading', { name: '設定' })).toBeTruthy()
     fireEvent.click(screen.getByRole('link', { name: 'ホーム' }))
     expect(router.state.location.pathname).toBe('/')
     expect(screen.queryByRole('navigation', { name: 'パンくずリスト' })).toBeNull()
   })
 
-  it('links from a record detail to both the list and settings', async () => {
+  it('links from a record detail to the list and home', async () => {
     const session = createBrewSession(sampleRecipes[0], Date.now())
     advanceBrew(session, session.startedAt + 150_000)
     await saveBrewLog(session.log!)
@@ -52,7 +49,7 @@ describe('breadcrumb navigation', () => {
       within(nav)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['ホーム', '設定', '抽出記録'])
+    ).toEqual(['ホーム', '抽出記録'])
     expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe('記録の詳細')
     fireEvent.click(within(nav).getByRole('link', { name: '抽出記録' }))
     expect(router.state.location.pathname).toBe('/logs')

@@ -61,7 +61,7 @@ Completing a brew automatically saves the recipe snapshot, timestamps, and actua
 Skipped steps record only the time up to the skip; pauses are added to the current step.
 Stopped or unfinished brews are not saved.
 
-Open **Settings → View brew records** for a list of titles and start dates, then select a record for details.
+Use the history icon on home to open a list of titles and start dates, then select a record for details.
 **Save as recipe** opens an editable copy using the measured durations, including pauses.
 Times are rounded up to whole seconds, with a minimum of one second. Water amounts remain the
 original recipe values; actual water quantities are not measured.

@@ -131,7 +131,8 @@ paused duration, and skipped flag. Durations are stored in milliseconds and disp
 Skipping records time up to the click. Pauses belong to the current step. When skipping while paused,
 subsequent paused time belongs to the next step. Stopped, reloaded, or abandoned sessions are not saved.
 
-The completion screen displays actual steps. Settings links to the record list and details at
+The completion screen displays actual steps, with recipe and home buttons below the completion message.
+The history icon on home links to the record list and details at
 `/#/logs` and `/#/logs/{id}`. Records retain the original contents even after a recipe is edited or deleted.
 Water amounts are specified recipe values; no scale measurements are recorded.
 

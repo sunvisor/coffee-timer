@@ -75,6 +75,7 @@ function App() {
           onHome={() => setScreen({ type: 'home' })}
           onLanguage={() => setScreen({ type: 'language' })}
           onSettings={() => setScreen({ type: 'settings' })}
+          onLogs={() => setScreen({ type: 'logs' })}
         />
       )}
       <main>
@@ -135,7 +136,6 @@ function App() {
           <SettingsPage
             recipes={recipes}
             onImport={save}
-            onLogs={() => setScreen({ type: 'logs' })}
             onBack={() => setScreen({ type: 'home' })}
           />
         )}
@@ -144,7 +144,7 @@ function App() {
             id={screen.type === 'log' ? screen.id : undefined}
             onSelect={(id) => setScreen({ type: 'log', id })}
             onRecipe={(recipe) => setScreen({ type: 'edit', recipe })}
-            onBack={() => setScreen({ type: screen.type === 'log' ? 'logs' : 'settings' })}
+            onBack={() => setScreen({ type: screen.type === 'log' ? 'logs' : 'home' })}
           />
         )}
         {screen.type === 'not-found' && <NotFound />}
