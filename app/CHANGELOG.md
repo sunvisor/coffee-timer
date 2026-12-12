@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/sunvisor/coffee-timer/compare/v1.1.0...v1.1.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* make completion actions and brew records easier to reach ([206a2c6](https://github.com/sunvisor/coffee-timer/commit/206a2c69a7669a374fd1da1613ed94ebf3c90949))
+
 ## [1.1.0](https://github.com/sunvisor/coffee-timer/compare/v1.0.8...v1.1.0) (2026-12-02)
 
 
